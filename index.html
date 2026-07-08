@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <title>mObywatel</title>
+    <style>
+        body { background: #f0f0f0; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; width: 320px; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        .img-box { width: 100px; height: 100px; border-radius: 50%; background: #ccc; margin: 0 auto 15px; overflow: hidden; }
+        input { width: 100%; margin: 5px 0; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0055a4; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card" id="app">
+        <div id="form">
+            <input type="file" id="img" accept="image/*">
+            <input type="text" id="name" placeholder="Imię i nazwisko">
+            <input type="text" id="pesel" placeholder="PESEL">
+            <button onclick="go()">Generuj</button>
+        </div>
+        <div id="res" style="display:none;">
+            <div class="img-box" id="p"></div>
+            <h2 id="n"></h2>
+            <p id="p_val"></p>
+        </div>
+    </div>
+    <script>
+        function go() {
+            document.getElementById('n').innerText = document.getElementById('name').value;
+            document.getElementById('p_val').innerText = document.getElementById('pesel').value;
+            const f = document.getElementById('img').files[0];
+            if(f) {
+                const r = new FileReader();
+                r.onload = e => document.getElementById('p').innerHTML = `<img src="${e.target.result}" style="width:100%">`;
+                r.readAsDataURL(f);
+            }
+            document.getElementById('form').style.display = 'none';
+            document.getElementById('res').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
